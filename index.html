@@ -290,8 +290,14 @@
   .saved-info b{display:block;font-size:1rem;overflow-wrap:anywhere}
   .saved-info span{color:var(--muted);font-size:.86rem;line-height:1.45;display:block}
   .tag{display:inline-block;background:#38060a;color:#ff8a80;border-radius:999px;padding:3px 10px;font-size:.72rem;font-weight:800;margin-top:5px}
-  .saved-actions{display:flex;flex-wrap:wrap;gap:8px}
+  .saved-actions{display:flex;flex-wrap:wrap;gap:8px;flex:1 1 100%}
+  .saved-actions .btn{flex:1 1 150px}
   .saved-actions a.btn{text-decoration:none}
+  .link-note{flex:1 1 100%;margin:0;color:var(--muted);font-size:.86rem;line-height:1.55}
+  .link-note strong{color:var(--ink)}
+  .platform .go{margin-left:auto;color:#ff8a80;font-size:.78rem;font-family:"JetBrains Mono",monospace;
+    text-transform:uppercase;letter-spacing:.08em;text-align:right;flex:0 0 auto}
+  .platform .sel{margin-left:10px}
   .empty{border:1.5px dashed var(--line);border-radius:17px;padding:24px 18px;text-align:center;color:var(--muted);line-height:1.6}
   .empty b{color:var(--ink);display:block;font-size:1rem;margin-bottom:5px}
   .voucher{border:1.5px dashed var(--line);border-radius:18px;padding:24px 20px;text-align:center;color:var(--muted);
@@ -435,18 +441,20 @@
         <svg class="icon" viewBox="0 0 24 24" fill="#ff2a1f" stroke="#ff2a1f" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6Z"/></svg>
         Paga en tus plataformas favoritas
       </h2>
-      <p class="sub">Elige la plataforma del cobro. Quedará seleccionada para cuando el procesador esté conectado.</p>
+      <p class="sub">Toca una plataforma y se abre <strong>directamente su página de métodos de pago</strong> en una pestaña nueva, para vincular tu tarjeta ahí. La tarjeta se escribe <strong>una sola vez dentro de cada servicio</strong> y de ahí en adelante ese servicio <strong>solo te pide el CVV</strong> para pagar.</p>
       <div class="platforms" id="platform-list" role="group" aria-label="Plataformas de pago">
-        <button class="platform on" type="button" data-platform="Google Play" aria-pressed="true">
+        <button class="platform on" type="button" data-platform="Google Play" data-link="https://play.google.com/store/account/paymentmethods" aria-pressed="true">
           <span class="p-icon p-play" aria-hidden="true">
             <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path fill="#00d2ff" d="M4 3v18l10-9Z"/><path fill="#ffe600" d="M14 12 4 3l13 6Z"/><path fill="#ff3a44" d="M14 12 4 21l13-6Z"/><path fill="#00f076" d="m17 9 4 3-4 3-3-3Z"/></svg>
           </span>
-          <span>Google Play<small>Apps, juegos y suscripciones</small></span>
+          <span>Google Play<small>Apps, juegos y suscripciones · vincular tarjeta</small></span>
+          <span class="go">Abrir ↗</span>
           <span class="sel">Elegida</span>
         </button>
-        <button class="platform" type="button" data-platform="App Store" aria-pressed="false">
+        <button class="platform" type="button" data-platform="App Store" data-link="https://account.apple.com/" aria-pressed="false">
           <span class="p-icon p-app" aria-hidden="true">A</span>
-          <span>App Store<small>Apps y servicios de Apple</small></span>
+          <span>App Store<small>Apps y servicios de Apple · vincular tarjeta</small></span>
+          <span class="go">Abrir ↗</span>
           <span class="sel">Elegida</span>
         </button>
         <button class="platform" type="button" data-platform="Pago Store" aria-pressed="false">
@@ -460,7 +468,7 @@
           <span class="sel">Elegida</span>
         </button>
       </div>
-      <p class="hint" id="platform-note" aria-live="polite">Plataforma elegida: <strong>Google Play</strong>. El cobro se habilitará al conectar el procesador.</p>
+      <p class="hint" id="platform-note" aria-live="polite">Plataforma elegida: <strong>Google Play</strong>. Tócala y se abre su página de métodos de pago para vincular la tarjeta; luego solo te pedirá el CVV.</p>
     </section>
   </div>
 
@@ -548,7 +556,7 @@
   <div class="grid" style="margin-top:20px">
     <section class="panel" id="mis-tarjetas" aria-labelledby="h-cards">
       <h2 id="h-cards">Mis tarjetas</h2>
-      <p class="sub">Referencias guardadas en esta sesión del navegador: solo <strong>marca y últimos 4 dígitos</strong>, titular y vencimiento. Nunca el número completo ni el CVV.</p>
+      <p class="sub">Referencias guardadas en esta sesión del navegador: solo <strong>marca y últimos 4 dígitos</strong>, titular y vencimiento. Nunca el número completo ni el CVV. Con los botones de cada tarjeta vas <strong>directo al sitio donde se vincula</strong>: la escribes <strong>una sola vez dentro de cada servicio</strong> y de ahí en adelante ese servicio <strong>solo te pide el CVV</strong> para pagar.</p>
       <div class="saved-list" id="saved-list"></div>
     </section>
 
@@ -811,14 +819,20 @@
       });
       btn.classList.add("on"); btn.setAttribute("aria-pressed","true");
       selectedPlatform = btn.getAttribute("data-platform");
+      var link = btn.getAttribute("data-link");
       $("platform-note").innerHTML = "";
       var strong = document.createElement("strong");
       strong.textContent = selectedPlatform;
       $("platform-note").appendChild(document.createTextNode("Plataforma elegida: "));
       $("platform-note").appendChild(strong);
-      $("platform-note").appendChild(document.createTextNode(". El cobro se habilitará al conectar el procesador."));
+      $("platform-note").appendChild(document.createTextNode(link
+        ? ". Se abrió su página de métodos de pago en una pestaña nueva: escribe la tarjeta una sola vez ahí y de ahí en adelante solo te pedirá el CVV."
+        : ". Esta plataforma no tiene una página pública de vinculación; el cobro se habilitará al conectar el procesador."));
       refreshSummary();
-      toast("Plataforma elegida: " + selectedPlatform + ".");
+      if(link) window.open(link, "_blank", "noopener");
+      toast(link
+        ? "Abriendo los métodos de pago de " + selectedPlatform + "…"
+        : "Plataforma elegida: " + selectedPlatform + ".");
     });
   });
 
@@ -1058,12 +1072,24 @@
 
       var actions = document.createElement("div");
       actions.className = "saved-actions";
+      /* Directo al sitio exacto donde se vincula la tarjeta, en pestaña
+         nueva. Ningún servicio acepta que esta página le pase la tarjeta ya
+         escrita: se escribe una sola vez dentro de cada servicio y de ahí
+         en adelante ese servicio solo pide el CVV. */
       var link = document.createElement("a");
       link.className = "btn btn-ghost btn-small";
       link.href = "https://wallet.google.com/";
       link.target = "_blank"; link.rel = "noopener";
-      link.textContent = "Abrir Google Wallet";
+      link.textContent = "Vincular en GPay";
+      link.setAttribute("aria-label", "Vincular " + card.brand + " terminada en " + card.last4 + " en Google Pay (abre Google Wallet en una pestaña nueva)");
       actions.appendChild(link);
+      var playLink = document.createElement("a");
+      playLink.className = "btn btn-ghost btn-small";
+      playLink.href = "https://play.google.com/store/account/paymentmethods";
+      playLink.target = "_blank"; playLink.rel = "noopener";
+      playLink.textContent = "Vincular en Play Store";
+      playLink.setAttribute("aria-label", "Vincular " + card.brand + " terminada en " + card.last4 + " en Play Store (abre los métodos de pago de Google Play en una pestaña nueva)");
+      actions.appendChild(playLink);
       if(!card.isDefault){
         var defBtn = document.createElement("button");
         defBtn.type = "button"; defBtn.className = "btn btn-ghost btn-small";
@@ -1087,7 +1113,10 @@
       });
       actions.appendChild(delBtn);
 
-      el.appendChild(mini); el.appendChild(info); el.appendChild(actions);
+      var note = document.createElement("p");
+      note.className = "link-note";
+      note.innerHTML = "La tarjeta se escribe <strong>una sola vez dentro de cada servicio</strong> y de ahí en adelante ese servicio <strong>solo te pide el CVV</strong> para pagar.";
+      el.appendChild(mini); el.appendChild(info); el.appendChild(actions); el.appendChild(note);
       box.appendChild(el);
     });
   }
