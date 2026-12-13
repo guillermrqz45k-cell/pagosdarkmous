@@ -471,13 +471,13 @@
       <div class="gpay-text">
         <h2 id="h-gpay" class="sr">Vinculación con Google Pay</h2>
         <b>Vincula tu tarjeta con Google Pay automáticamente</b>
-        <span id="gpay-note">Con el interruptor activo, al agregar una tarjeta te llevamos a completar la vinculación real en Google Wallet. La tarjeta se agrega dentro de Google, nunca desde esta página.</span>
+        <span id="gpay-note">El botón abre <strong>Google Wallet directamente</strong>, sin guías. La tarjeta se agrega dentro de Google Wallet porque, por seguridad, Google no deja que ninguna página web la agregue por ti.</span>
       </div>
       <label class="switch" aria-label="Vincular automáticamente con Google Pay">
         <input type="checkbox" id="gpay-toggle" checked>
         <span class="track" aria-hidden="true"></span>
       </label>
-      <a class="btn btn-gpay" id="link-gpay-btn" href="https://support.google.com/wallet/answer/14187107?hl=es" target="_blank" rel="noopener">
+      <a class="btn btn-gpay" id="link-gpay-btn" href="https://wallet.google.com/" target="_blank" rel="noopener">
         <span class="g" aria-hidden="true">G</span> Vincular con GPay
       </a>
     </div>
@@ -579,7 +579,7 @@
       <div class="step"><span class="stepnum">2</span><p><b>Procesador internacional para todos los países y monedas.</b> Google Pay entrega un token cifrado que procesa tu pasarela. Para cobrar en todo el mundo se conecta un procesador con cobertura internacional y se activan en tu cuenta los países y las monedas que vas a cobrar (por ejemplo Adyen o Stripe donde aplique; Mercado Pago cubre varios países de Latinoamérica). Google Pay funciona en los países que Google admite; donde no esté, el cobro va con tarjeta por el mismo procesador. Ahí es donde entra el dinero a tu cuenta.</p></div>
       <div class="step"><span class="stepnum">3</span><p><b>Servidor que confirme el cobro.</b> El token se verifica en un servidor con las claves del procesador, nunca en el navegador. Con eso el botón de cobro se activa, la pantalla de ¡Pago Exitoso! o ¡Pago No Aprobado! sale sobre la página en ese mismo momento con el resultado verdadero y el voucher sale con la referencia real.</p></div>
     </div>
-    <p class="hint" style="margin-top:14px">Guía oficial de integración: <a href="https://developers.google.cn/pay/api/web/guides/tutorial?authuser=6&hl=es-419" target="_blank" rel="noopener">Google Pay API para la Web</a> · Agregar una tarjeta a Google Wallet: <a href="https://support.google.com/wallet/answer/14187107?hl=es" target="_blank" rel="noopener">ayuda oficial de Google</a>.</p>
+    <p class="hint" style="margin-top:14px">Para agregar tu tarjeta a Google Pay, abre <a href="https://wallet.google.com/" target="_blank" rel="noopener">Google Wallet</a> directamente: por seguridad, Google no deja que ninguna página web agregue la tarjeta por ti.</p>
   </section>
 
   <footer class="gracias">
@@ -1060,9 +1060,9 @@
       actions.className = "saved-actions";
       var link = document.createElement("a");
       link.className = "btn btn-ghost btn-small";
-      link.href = "https://support.google.com/wallet/answer/14187107?hl=es";
+      link.href = "https://wallet.google.com/";
       link.target = "_blank"; link.rel = "noopener";
-      link.textContent = "Vincular en GPay";
+      link.textContent = "Abrir Google Wallet";
       actions.appendChild(link);
       if(!card.isDefault){
         var defBtn = document.createElement("button");
@@ -1169,7 +1169,7 @@
           ? brand + " •••• " + last4 + " quedó agregada a Mis tarjetas, con la verificación Luhn aprobada. "
           : "Verificación Luhn aprobada para " + brand + " •••• " + last4 + ", sin guardarla, como elegiste. ")
       + "Todavía no se hizo ningún pago: el cobro real empezará cuando el procesador esté conectado, y ese día aquí mismo saldrá el ¡Pago Exitoso! con su voucher."
-      + (gpayOn ? " Vinculación automática activada: completa la vinculación real en Google Wallet con el botón de abajo." : ""),
+      + (gpayOn ? " Vinculación automática activada: toca «Vincular con GPay» y se abre Google Wallet directamente para agregar tu tarjeta ahí, porque por seguridad Google no deja que una página web la agregue por ti." : ""),
       "Ver Mis tarjetas",
       function(){
         closeResult();
@@ -1177,7 +1177,7 @@
       },
       gpayOn ? "Vincular con GPay" : "Volver al inicio",
       gpayOn
-        ? function(){ window.open("https://support.google.com/wallet/answer/14187107?hl=es", "_blank", "noopener"); }
+        ? function(){ window.open("https://wallet.google.com/", "_blank", "noopener"); }
         : function(){ closeResult(); window.scrollTo({top:0, behavior:"smooth"}); }
     );
   });
