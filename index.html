@@ -201,6 +201,29 @@
   .totalbar span:first-child{color:var(--muted);font-weight:700;font-size:.92rem}
   .totalbar span:last-child{font-family:"Sora",sans-serif;font-weight:800;font-size:1.28rem;color:#ff8a80}
 
+  /* Nequi */
+  .nequi-bar{margin-top:20px;border:1.5px solid #7b1e8a;border-radius:20px;padding:20px;
+    background:linear-gradient(120deg,rgba(32,0,32,.98),rgba(74,0,82,.92) 55%,rgba(13,3,5,.98));
+    box-shadow:var(--shadow),0 0 30px rgba(218,0,129,.22)}
+  .nequi-main{display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+  .nequi-logo{font-family:"Sora",sans-serif;font-size:2rem;font-weight:800;letter-spacing:-.04em;color:#fff;
+    background:linear-gradient(135deg,#9b30ff,#da0081);border-radius:16px;padding:8px 18px 10px;line-height:1;
+    box-shadow:0 12px 30px rgba(218,0,129,.38)}
+  .nequi-text{flex:1 1 260px;min-width:0}
+  .nequi-text b{display:block;font-size:1.08rem}
+  .nequi-text span{color:#e9c6f2;font-size:.9rem;line-height:1.55;display:block;margin-top:4px}
+  .nequi-text strong{color:#fff}
+  .nequi-badge{display:inline-flex;align-items:center;min-height:34px;padding:6px 13px;border-radius:999px;
+    border:1.5px solid #ffb020;background:rgba(43,29,5,.85);color:#ffd27a;font-weight:800;font-size:.82rem}
+  .nequi-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:13px;margin-top:18px;
+    border-top:1px dashed rgba(233,198,242,.35);padding-top:17px;align-items:end}
+  @media(max-width:640px){.nequi-grid{grid-template-columns:minmax(0,1fr)}}
+  .btn-nequi{background:linear-gradient(135deg,#9b30ff,#da0081);color:#fff;width:100%;
+    box-shadow:0 14px 34px rgba(218,0,129,.38)}
+  .nequi-status{margin-top:14px;border:1px solid rgba(233,198,242,.35);border-radius:14px;padding:13px 15px;
+    background:rgba(10,2,14,.72);line-height:1.55;font-size:.9rem;color:#f3e2f7}
+  .nequi-status b{color:#ff7ac2}
+
   /* todos los países · todas las monedas */
   .hero-badges{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 18px}
   .hero-badges span{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;
@@ -343,13 +366,14 @@
         <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
         Tu seguridad, nuestra prioridad
       </p>
-      <p class="hero-lede">Para <strong>todos los países</strong> y <strong>todas las monedas</strong>. Agrega tu tarjeta con <strong>verificación Luhn</strong> en vivo, vincúlala con <strong>Google Pay</strong> y paga en tus plataformas favoritas cuando el procesador esté conectado.</p>
+      <p class="hero-lede">Para <strong>todos los países</strong> y <strong>todas las monedas</strong>. Agrega tu tarjeta con <strong>verificación Luhn</strong> en vivo, vincúlala con <strong>Google Pay</strong>, paga con <strong>Nequi</strong> en Colombia y en tus plataformas favoritas cuando el procesador esté conectado.</p>
       <div class="hero-badges" aria-live="polite">
         <span><b id="badge-countries">—</b> países y territorios</span>
         <span><b id="badge-currencies">—</b> monedas del mundo</span>
       </div>
       <nav class="tabs" aria-label="Secciones">
         <a href="#agregar">Agregar Tarjeta</a>
+        <a href="#nequi">Nequi</a>
         <a href="#mundial">Países y monedas</a>
         <a href="#plataformas">Plataformas</a>
         <a href="#mis-tarjetas">Mis tarjetas</a>
@@ -366,7 +390,7 @@
   <!-- ESTADO REAL DEL COBRO -->
   <div class="pending" role="status">
     <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20Z"/><path d="M12 10v4M12 17.5v.5"/></svg>
-    <p><b>Cobro real pendiente de conexión.</b> El procesador de pagos todavía no está conectado, así que esta página <b>no cobra y no simula pagos</b>: ningún pago se marca como exitoso hasta que el procesador o Google Pay confirmen un cobro real. Lo que sí funciona ya: la verificación Luhn, guardar la referencia de tu tarjeta (marca y últimos 4) y la vinculación con Google Pay.</p>
+    <p><b>Cobro real pendiente de conexión.</b> El procesador de pagos todavía no está conectado, así que esta página <b>no cobra y no simula pagos</b>: ningún pago se marca como exitoso hasta que el procesador, Google Pay o Nequi confirmen un cobro real. Lo que sí funciona ya: la verificación Luhn, guardar la referencia de tu tarjeta (marca y últimos 4), la vinculación con Google Pay y dejar preparado el número Nequi. <b>Nequi</b> queda agregado como método y se activa junto a tarjeta y GPay al conectar el procesador (Wompi lo incluye nativo).</p>
   </div>
 
   <div class="grid">
@@ -524,6 +548,34 @@
     <p class="hint">Elige cualquier país y su moneda se pone sola; si quieres, cámbiala por cualquier otra moneda del mundo. El monto <strong>no se convierte</strong> entre monedas: es el valor en la moneda elegida, con sus decimales reales (por ejemplo, el yen japonés no lleva centavos). El monto queda preparado, pero el botón de cobro está desactivado a propósito: sin procesador conectado no hay cobro real y no se finge ninguno. Al conectar tu cuenta de comercio y un procesador internacional, este mismo botón cobrará con Google Pay en los países donde Google lo admite —y con tarjeta donde no— y generará el voucher con la referencia real.</p>
   </section>
 
+  <!-- NEQUI -->
+  <section class="nequi-bar" id="nequi" aria-labelledby="h-nequi">
+    <div class="nequi-main">
+      <div class="nequi-logo" aria-hidden="true">nequi</div>
+      <div class="nequi-text">
+        <h2 id="h-nequi" class="sr">Pagar con Nequi</h2>
+        <b>Paga con Nequi</b>
+        <span>En Colombia, el cliente escribe su número Nequi y <strong>aprueba el pago desde su app Nequi</strong>. En una página web Nequi se cobra a través del procesador —<strong>Wompi lo incluye nativo</strong>—, así que este método queda agregado y se activa junto a tarjeta y Google Pay cuando el procesador esté conectado.</span>
+      </div>
+      <span class="nequi-badge">Pendiente de conexión del procesador</span>
+    </div>
+
+    <div class="nequi-grid">
+      <div class="field" style="margin:0">
+        <label for="nequi-phone">Número Nequi · celular Colombia</label>
+        <input id="nequi-phone" class="mono" type="tel" inputmode="numeric" autocomplete="off"
+               placeholder="300 123 4567" maxlength="12">
+        <p class="error" id="nequi-phone-error">Escribe un celular colombiano de 10 dígitos que empiece por 3.</p>
+        <p class="hint" id="nequi-phone-hint">Solo se revisa el formato en tu navegador; el número no se envía ni se guarda.</p>
+      </div>
+      <button class="btn btn-nequi" id="nequi-btn" type="button" disabled title="Nequi se activa al conectar el procesador (Wompi)">
+        Pagar con Nequi · pendiente de conexión
+      </button>
+    </div>
+    <div class="nequi-status" id="nequi-status" aria-live="polite"></div>
+    <p class="hint">Nequi cobra en <strong>pesos colombianos (COP)</strong> para cuentas en Colombia. El monto preparado es el mismo de arriba; si elegiste otro país u otra moneda, para Nequi vuelve a Colombia · COP. Sin procesador conectado no se envía ninguna solicitud a la app Nequi y no se simula ningún pago.</p>
+  </section>
+
   <!-- TODOS LOS PAÍSES · TODAS LAS MONEDAS -->
   <section class="panel" id="mundial" style="margin-top:20px" aria-labelledby="h-mundial">
     <h2 id="h-mundial">
@@ -581,10 +633,10 @@
   <!-- CONECTAR EL PROCESADOR -->
   <section class="panel" style="margin-top:20px" aria-labelledby="h-live">
     <h2 id="h-live">Para cobrar de verdad: conectar el procesador</h2>
-    <p class="sub">El diseño, la verificación Luhn, Mis tarjetas y la vinculación con Google Pay ya están. Para que el cobro sea real faltan tus cuentas de comercio, que solo tú puedes crear:</p>
+    <p class="sub">El diseño, la verificación Luhn, Mis tarjetas, la vinculación con Google Pay y el método Nequi ya están. Para que el cobro sea real faltan tus cuentas de comercio, que solo tú puedes crear:</p>
     <div class="steps">
       <div class="step"><span class="stepnum">1</span><p><b>Cuenta de comercio de Google Pay.</b> Regístrala en la Google Pay &amp; Wallet Console para obtener tu <span class="mono">merchantId</span> de producción.</p></div>
-      <div class="step"><span class="stepnum">2</span><p><b>Procesador internacional para todos los países y monedas.</b> Google Pay entrega un token cifrado que procesa tu pasarela. Para cobrar en todo el mundo se conecta un procesador con cobertura internacional y se activan en tu cuenta los países y las monedas que vas a cobrar (por ejemplo Adyen o Stripe donde aplique; Mercado Pago cubre varios países de Latinoamérica). Google Pay funciona en los países que Google admite; donde no esté, el cobro va con tarjeta por el mismo procesador. Ahí es donde entra el dinero a tu cuenta.</p></div>
+      <div class="step"><span class="stepnum">2</span><p><b>Procesador internacional para todos los países y monedas, con Nequi.</b> Google Pay entrega un token cifrado que procesa tu pasarela. Para cobrar en todo el mundo se conecta un procesador con cobertura internacional y se activan en tu cuenta los países y las monedas que vas a cobrar (por ejemplo Adyen o Stripe donde aplique; Mercado Pago cubre varios países de Latinoamérica). Para <b>Nequi en Colombia, Wompi lo incluye nativo</b>: el cliente aprueba el pago desde su app Nequi y el dinero entra a tu cuenta colombiana. Google Pay funciona en los países que Google admite; donde no esté, el cobro va con tarjeta por el mismo procesador.</p></div>
       <div class="step"><span class="stepnum">3</span><p><b>Servidor que confirme el cobro.</b> El token se verifica en un servidor con las claves del procesador, nunca en el navegador. Con eso el botón de cobro se activa, la pantalla de ¡Pago Exitoso! o ¡Pago No Aprobado! sale sobre la página en ese mismo momento con el resultado verdadero y el voucher sale con la referencia real.</p></div>
     </div>
     <p class="hint" style="margin-top:14px">Para agregar tu tarjeta a Google Pay, abre <a href="https://wallet.google.com/" target="_blank" rel="noopener">Google Wallet</a> directamente: por seguridad, Google no deja que ninguna página web agregue la tarjeta por ti.</p>
@@ -592,7 +644,7 @@
 
   <footer class="gracias">
     <p class="g-title">Gracias por confiar…</p>
-    <p>Pasarela de Pago para todos los países y todas las monedas · Tu seguridad, nuestra prioridad. Sin procesador conectado no se cobra ni se simula ningún pago.</p>
+    <p>Pasarela de Pago para todos los países y todas las monedas, con tarjeta, Google Pay y Nequi en Colombia · Tu seguridad, nuestra prioridad. Sin procesador conectado no se cobra ni se simula ningún pago.</p>
   </footer>
 </main>
 
@@ -984,8 +1036,54 @@
     var bad = !(amt > 0);
     $("amount").classList.toggle("invalid", bad);
     $("amount-error").classList.toggle("show", bad);
+    updateNequiStatus();
   }
   $("amount").addEventListener("input", refreshSummary);
+
+  /* ---------- Nequi: método agregado, cobro pendiente del procesador ----------
+     En web, Nequi se cobra vía procesador (Wompi nativo): el cliente aprueba
+     desde su app. Aquí solo se revisa el formato del número en el navegador;
+     no se envía nada, no se guarda y no se simula ningún pago. */
+  function nequiPhoneDigits(){ return digits($("nequi-phone").value).slice(0,10); }
+  function nequiPhoneValid(){
+    var d = nequiPhoneDigits();
+    return d.length === 10 && d.charAt(0) === "3";
+  }
+  function formatNequiPhone(d){
+    return [d.slice(0,3), d.slice(3,6), d.slice(6,10)].filter(Boolean).join(" ");
+  }
+  function updateNequiStatus(){
+    var box = $("nequi-status");
+    if(!box) return;
+    var amt = getAmount();
+    var inColombia = selectedCountry === "CO" && selectedCurrency === "COP";
+    var phoneOk = nequiPhoneValid();
+    box.innerHTML = "";
+    var b = document.createElement("b");
+    b.textContent = "Nequi agregado como método de pago. ";
+    box.appendChild(b);
+    box.appendChild(document.createTextNode(
+      "Monto preparado: " + money(amt, "COP") + " COP"
+      + (phoneOk ? " para el Nequi " + formatNequiPhone(nequiPhoneDigits()) : "")
+      + ". "
+      + (inColombia
+          ? "País y moneda correctos para Nequi (Colombia · COP). "
+          : "Ojo: tienes elegido " + countryName(selectedCountry) + " · " + selectedCurrency + "; Nequi cobra en Colombia · COP. ")
+      + "El botón se activa cuando se conecte el procesador (Wompi): ese día el cliente aprobará el pago desde su app Nequi y aquí saldrá el resultado real con su voucher. Hasta entonces no se cobra ni se simula nada."));
+  }
+  $("nequi-phone").addEventListener("input", function(e){
+    var d = digits(e.target.value).slice(0,10);
+    e.target.value = formatNequiPhone(d);
+    var ok = nequiPhoneValid();
+    var started = d.length > 0;
+    e.target.classList.toggle("valid", ok);
+    e.target.classList.toggle("invalid", started && !ok && d.length === 10);
+    $("nequi-phone-error").classList.toggle("show", started && !ok && d.length === 10);
+    $("nequi-phone-hint").textContent = ok
+      ? "Número Nequi con formato válido. Queda preparado; el cobro se activa al conectar el procesador (Wompi)."
+      : "Solo se revisa el formato en tu navegador; el número no se envía ni se guarda.";
+    updateNequiStatus();
+  });
 
   /* ---------- vista previa + Luhn en vivo ---------- */
   function updateCardPreview(){
